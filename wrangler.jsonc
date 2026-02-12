@@ -1,44 +1,36 @@
-/**
- * For more details on how to configure Wrangler, refer to:
- * https://developers.cloudflare.com/workers/wrangler/configuration/
- */
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "ratelimit-demo",
-	"main": ".svelte-kit/cloudflare/_worker.js",
-	"compatibility_date": "2025-09-27",
-	"compatibility_flags": [
-		"nodejs_compat",
-		"nodejs_als"
-	],
-	"assets": {
-		"binding": "ASSETS",
-		"directory": ".svelte-kit/cloudflare"
-	},
-	"observability": {
-		"enabled": true
-	}
-	/**
-	 * Smart Placement
-	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
-	 */
-	// "placement": {  "mode": "smart" }
-	/**
-	 * Bindings
-	 * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
-	 * databases, object storage, AI inference, real-time communication and more.
-	 * https://developers.cloudflare.com/workers/runtime-apis/bindings/
-	 */
-	/**
-	 * Environment Variables
-	 * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
-	 * Note: Use secrets to store sensitive data.
-	 * https://developers.cloudflare.com/workers/configuration/secrets/
-	 */
-	// "vars": {  "MY_VARIABLE": "production_value" }
-	/**
-	 * Service Bindings (communicate between multiple Workers)
-	 * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
-	 */
-	// "services": [  {   "binding": "MY_SERVICE",   "service": "my-service"  } ]
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ratelimit-demo",
+  "main": ".svelte-kit/cloudflare/_worker.js",
+  "compatibility_date": "2026-02-10",
+  "compatibility_flags": ["nodejs_compat", "nodejs_als"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".svelte-kit/cloudflare",
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+  },
+  "vars": {
+    // TODO!: you should not put secret key in here in production,
+    // ! use Secret store instead
+    // ! https://developers.cloudflare.com/workers/configuration/secrets/
+    "SECRET_KEY": "YOUR_SECRET_KEY",
+    // ! This is just for demo purpose
+  },
+  "services": [
+    {
+      "binding": "RATELIMITER",
+      "service": "ratelimit-workers",
+    },
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      // TODO!: replace with your actual KV namespace ID
+      "id": "b4ae41e1299745789e6706ef188ae874", // sample KV namespace ID
+    },
+  ],
 }
